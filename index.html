@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teekay Link - Security & Technology Solutions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        :root {
+            --primary: #0056b3;
+            --secondary: #ff6600;
+            --dark: #333;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #fff;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background-color: #004494;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #e55c00;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-left: 10px;
+        }
+        
+        .logo-text span {
+            color: var(--secondary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://www.gallantit.ae/assets/uploads/media-uploader/portada-at-2x20exprt1707237184.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 160px 0 100px;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        /* Service Banners Section */
+        .service-banners {
+            padding: 40px 0;
+        }
+        
+        .banner {
+            height: 400px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .banner-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        .banner-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .banner-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(0, 0, 0, 0.8) 40%, rgba(0, 0, 0, 0.4) 100%);
+            z-index: 2;
+        }
+        
+        .banner-content {
+            position: relative;
+            z-index: 3;
+            color: white;
+            padding: 0 40px;
+            max-width: 600px;
+        }
+        
+        .banner-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .banner-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        .banner-right .banner-content {
+            margin-left: auto;
+            text-align: right;
+        }
+        
+        .banner-right .banner-overlay {
+            background: linear-gradient(to left, rgba(0, 0, 0, 0.8) 40%, rgba(0, 0, 0, 0.4) 100%);
+        }
+        
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .service-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .service-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .service-card:hover .service-img img {
+            transform: scale(1.1);
+        }
+        
+        .service-content {
+            padding: 20px;
+        }
+        
+        .service-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        /* About Section */
+        .about {
+            background-color: var(--light);
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .about-text h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .about-text p {
+            margin-bottom: 15px;
+        }
+        
+        .about-image img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Clients Section */
+        .clients-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .client-logo {
+            text-align: center;
+            filter: grayscale(100%);
+            opacity: 0.7;
+            transition: all 0.3s ease;
+        }
+        
+        .client-logo:hover {
+            filter: grayscale(0);
+            opacity: 1;
+        }
+        
+        .client-logo img {
+            max-width: 100%;
+            max-height: 80px;
+        }
+        
+        /* Contact Section */
+        .contact {
+            background-color: var(--light);
+        }
+        
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .contact-details {
+            margin-bottom: 30px;
+        }
+        
+        .contact-details p {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .contact-details i {
+            margin-right: 10px;
+            color: var(--primary);
+        }
+        
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        .contact-form textarea {
+            min-height: 150px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ccc;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-image {
+                order: -1;
+            }
+            
+            .banner-content h2 {
+                font-size: 2rem;
+            }
+            
+            .banner-content p {
+                font-size: 1rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background-color: white;
+                transition: all 0.3s ease;
+                padding: 20px;
+            }
+            
+            nav.active {
+                left: 0;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav ul li {
+                margin: 10px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .banner {
+                height: 300px;
+            }
+            
+            .banner-content {
+                padding: 0 20px;
+            }
+            
+            .banner-content h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-text">Teekay<span>Link</span></div>
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#clients">Our Clients</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h1>Comprehensive Security & Technology Solutions</h1>
+            <p><i> -Your business efficiency is our top priority-</i> </p>
+            <p>EXPERIENCE SEAMLESS COMMUNICATION <br>WITH OUR INNOVATIVE SOLUTION </p>
+            <a href="#contact" class="btn">Get a Free Consultation</a>
+        </div>
+    </section>
+
+    <!-- Service Banners Section -->
+    <section class="service-banners">
+        <div class="container">
+            <!-- CCTV Installation Banner -->
+            <div class="banner">
+                <div class="banner-image">
+                    <img src="https://tiimg.tistatic.com/fp/1/004/342/cctv-camera-installation-services-055.jpg" alt="CCTV Installation">
+                </div>
+                <div class="banner-overlay"></div>
+                <div class="banner-content">
+                    <h2>CCTV Installation Services</h2>
+                    <p>Professional installation of high-quality CCTV systems for comprehensive surveillance coverage of your premises.</p>
+                    <a href="cctv-installation.html" class="btn">Explore CCTV Solutions</a>
+                </div>
+            </div>
+            
+            <!-- Access Control Banner -->
+            <div class="banner banner-right">
+                <div class="banner-image">
+                    <img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" alt="Access Control Systems">
+                </div>
+                <div class="banner-overlay"></div>
+                <div class="banner-content">
+                    <h2>Access Control & Biometric Solutions</h2>
+                    <p>Advanced access control solutions to manage and monitor entry to your facilities with precision.</p>
+                    <a href="access-control.html" class="btn">Explore Access Control</a>
+                </div>
+            </div>
+            
+            <!-- POS & Accounting Banner -->
+            <div class="banner">
+                <div class="banner-image">
+                    <img src="https://images.unsplash.com/photo-1601924994987-69e26d50dc26?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80" alt="POS & Accounting Software">
+                </div>
+                <div class="banner-overlay"></div>
+                <div class="banner-content">
+                    <h2>POS & Accounting Software Solutions</h2>
+                    <p>Streamline your business operations with integrated point-of-sale and accounting systems.</p>
+                    <a href="pos-accounting.html" class="btn">Explore Software Solutions</a>
+                </div>
+            </div>
+            
+            <!-- Networking & WiFi Banner -->
+            <div class="banner banner-right">
+                <div class="banner-image">
+                    <img src="https://www.maxtouchgulf.com/images/resource/networking-solution-provider-in-uae.jpg" alt="Networking & WiFi Solutions">
+                </div>
+                <div class="banner-overlay"></div>
+                <div class="banner-content">
+                    <h2>Networking & WiFi Solutions</h2>
+                    <p>Building reliable, secure, and high-performance network infrastructures with cutting-edge WiFi 7 technology.</p>
+                    <a href="networking-wifi.html" class="btn">Explore Networking Solutions</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Services</h2>
+                <p>Comprehensive security and technology solutions tailored to your specific needs</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://tiimg.tistatic.com/fp/1/004/342/cctv-camera-installation-services-055.jpg" alt="CCTV Installation">
+                    </div>
+                    <div class="service-content">
+                        <h3>CCTV Installation</h3>
+                        <p>Professional installation of high-quality CCTV systems for comprehensive surveillance coverage.</p>
+                        <a href="cctv-installation.html" class="btn">Learn More</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="data:image/jpeg;base64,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" alt="Access Control">
+                    </div>
+                    <div class="service-content">
+                        <h3>Access Control Systems</h3>
+                        <p>Advanced access control solutions to manage and monitor entry to your facilities.</p>
+                        <a href="access-control.html" class="btn">Learn More</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="data:image/jpeg;base64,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" alt="POS & Accounting">
+                    </div>
+                    <div class="service-content">
+                        <h3>POS & Accounting Software</h3>
+                        <p>Streamline your business operations with integrated point-of-sale and accounting systems.</p>
+                        <a href="pos-accounting.html" class="btn">Learn More</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="data:image/jpeg;base64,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" alt="Networking & WiFi">
+                    </div>
+                    <div class="service-content">
+                        <h3>Networking & WiFi Solutions</h3>
+                        <p>Building reliable, secure, and high-performance network infrastructures.</p>
+                        <a href="networking-wifi.html" class="btn">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About Teekay Link</h2>
+                    <p>Teekay Link is a leading provider of professional security and technology solutions. With years of experience in the industry, we have established ourselves as a trusted partner for businesses seeking to enhance their security infrastructure and operational efficiency.</p>
+                    <p>Our team of certified technicians and technology experts is dedicated to delivering customized solutions that address the unique challenges of each client. We stay at the forefront of technology to ensure our clients benefit from the latest advancements in surveillance, access control, networking, and business software.</p>
+                    <p>At Teekay Link, we believe in building long-term relationships with our clients by providing reliable products, professional installation, and ongoing support services.</p>
+                    <a href="#contact" class="btn">Contact Us</a>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1563207153-f403bf289096?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="About Teekay Link">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clients Section -->
+    <section id="clients">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Clients</h2>
+                <p>We are proud to serve businesses across various industries</p>
+            </div>
+            <div class="clients-grid">
+                <div class="client-logo">
+                    <img src="https://via.placeholder.com/150x80/0056b3/ffffff?text=Retail+Client" alt="Retail Client">
+                </div>
+                <div class="client-logo">
+                    <img src="https://via.placeholder.com/150x80/0056b3/ffffff?text=Hospitality" alt="Hospitality Client">
+                </div>
+                <div class="client-logo">
+                    <img src="https://via.placeholder.com/150x80/0056b3/ffffff?text=Healthcare" alt="Healthcare Client">
+                </div>
+                <div class="client-logo">
+                    <img src="https://via.placeholder.com/150x80/0056b3/ffffff?text=Education" alt="Education Client">
+                </div>
+                <div class="client-logo">
+                    <img src="https://via.placeholder.com/150x80/0056b3/ffffff?text=Government" alt="Government Client">
+                </div>
+                <div class="client-logo">
+                    <img src="https://via.placeholder.com/150x80/0056b3/ffffff?text=Corporate" alt="Corporate Client">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>Get in touch with us for a free consultation and assessment</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Get In Touch</h3>
+                    <div class="contact-details">
+                        <p><i class="fas fa-phone"></i> +971 55 99 00 640</p>
+                        <p><i class="fas fa-envelope"></i> info@teekaylink.com</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Dubai, United Arab Emirates</p>
+                    </div>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form>
+                        <input type="text" placeholder="Your Name" required>
+                        <input type="email" placeholder="Your Email" required>
+                        <input type="tel" placeholder="Your Phone">
+                        <textarea placeholder="Your Message" required></textarea>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Teekay Link</h3>
+                    <p>Professional security and technology solutions for businesses of all sizes.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#clients">Our Clients</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="cctv-installation.html">CCTV Installation</a></li>
+                        <li><a href="access-control.html">Access Control Systems</a></li>
+                        <li><a href="pos-accounting.html">POS & Accounting Software</a></li>
+                        <li><a href="networking-wifi.html">Networking & WiFi Solutions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +971 55 99 00 640</li>
+                        <li><i class="fas fa-envelope"></i> info@teekaylink.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Dubai, UAE</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Teekay Link. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuBtn = document.querySelector('.mobile-menu-btn');
+        const nav = document.querySelector('nav');
+        
+        menuBtn.addEventListener('click', () => {
+            nav.classList.toggle('active');
+        });
+        
+        // Close menu when clicking on a link
+        const navLinks = document.querySelectorAll('nav ul li a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('active');
+            });
+        });
+        
+        // Simple banner animation on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const banners = document.querySelectorAll('.banner');
+            
+            function checkScroll() {
+                banners.forEach(banner => {
+                    const bannerPosition = banner.getBoundingClientRect().top;
+                    const screenPosition = window.innerHeight / 1.3;
+                    
+                    if(bannerPosition < screenPosition) {
+                        banner.style.opacity = 1;
+                        banner.style.transform = 'translateY(0)';
+                    }
+                });
+            }
+            
+            // Set initial state
+            banners.forEach(banner => {
+                banner.style.opacity = 0;
+                banner.style.transform = 'translateY(50px)';
+                banner.style.transition = 'all 0.8s ease-out';
+            });
+            
+            // Check on load and scroll
+            window.addEventListener('scroll', checkScroll);
+            checkScroll();
+        });
+    </script>
+</body>
+</html>

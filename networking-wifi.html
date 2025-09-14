@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Networking & WiFi Solutions | Teekay Link</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        :root {
+            --primary: #0056b3;
+            --secondary: #ff6600;
+            --dark: #333;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #fff;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background-color: #004494;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #e55c00;
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-left: 10px;
+        }
+        
+        .logo-text span {
+            color: var(--secondary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        nav ul li a:hover {
+            color: var(--primary);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1608346128025-1896b97a905e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1800&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 160px 0 100px;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .service-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .service-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .service-card:hover .service-img img {
+            transform: scale(1.1);
+        }
+        
+        .service-content {
+            padding: 20px;
+        }
+        
+        .service-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        /* Features Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        /* Solutions Section */
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .solution-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .solution-content {
+            padding: 25px;
+        }
+        
+        .solution-content h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .solution-content ul {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .solution-content ul li {
+            margin-bottom: 10px;
+        }
+        
+        /* WiFi Technologies Section */
+        .wifi-tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .wifi-tech-card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .wifi-tech-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .wifi-tech-card.wifi7 {
+            border-top: 5px solid #ff6600;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .wifi-tech-card.wifi7::before {
+            content: "Latest";
+            position: absolute;
+            top: 15px;
+            right: -35px;
+            background: #ff6600;
+            color: white;
+            padding: 5px 40px;
+            transform: rotate(45deg);
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .tech-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .wifi-tech-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .tech-specs {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+            text-align: left;
+        }
+        
+        .tech-specs h4 {
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        /* Industries Section */
+        .industries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .industry-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .industry-content {
+            padding: 25px;
+        }
+        
+        .industry-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        /* Benefits Section */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .benefit-card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .benefit-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .benefit-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        /* Process Section */
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            counter-reset: process-counter;
+        }
+        
+        .process-step {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .process-step::before {
+            counter-increment: process-counter;
+            content: counter(process-counter);
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .process-step h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1546057260-d2375d2b5c8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 80px 0;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #ccc;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background-color: white;
+                transition: all 0.3s ease;
+                padding: 20px;
+            }
+            
+            nav.active {
+                left: 0;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav ul li {
+                margin: 10px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .wifi-tech-card.wifi7::before {
+                top: 10px;
+                right: -30px;
+                font-size: 0.7rem;
+                padding: 4px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-text">Teekay<span>Link</span></div>
+            </div>
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="clients.html">Our Clients</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Networking & WiFi Solutions</h1>
+            <p>Building reliable, secure, and high-performance network infrastructures with cutting-edge WiFi 7 technology</p>
+            <a href="#contact" class="btn">Get a Free Network Assessment</a>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section>
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Networking Solutions</h2>
+                <p>Comprehensive network infrastructure services tailored to your business needs</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://images.unsplash.com/photo-1533750349088-cd871a92f312?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Network Infrastructure">
+                    </div>
+                    <div class="service-content">
+                        <h3>Network Infrastructure</h3>
+                        <p>Design and implementation of robust wired network infrastructures including structured cabling, switches, and routers.</p>
+                        <a href="#contact" class="btn">Learn More</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://images.unsplash.com/photo-1608346128025-1896b97a905e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Wireless Solutions">
+                    </div>
+                    <div class="service-content">
+                        <h3>Wireless WiFi Solutions</h3>
+                        <p>Enterprise-grade WiFi deployment with seamless roaming, high density support, and centralized management.</p>
+                        <a href="#contact" class="btn">Learn More</a>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-img">
+                        <img src="https://images.unsplash.com/photo-1563207153-f403bf289096?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Network Security">
+                    </div>
+                    <div class="service-content">
+                        <h3>Network Security</h3>
+                        <p>Comprehensive network security solutions including firewalls, VPNs, intrusion detection, and prevention systems.</p>
+                        <a href="#contact" class="btn">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WiFi Technologies Section -->
+    <section class="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>Advanced WiFi Technologies</h2>
+                <p>Future-proof wireless solutions for businesses of all sizes</p>
+            </div>
+            <div class="wifi-tech-grid">
+                <div class="wifi-tech-card wifi7">
+                    <div class="tech-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>WiFi 7 (802.11be)</h3>
+                    <p>The latest WiFi standard with multi-gigabit speeds, lower latency, and improved efficiency for high-density environments.</p>
+                    <div class="tech-specs">
+                        <h4>Key Features:</h4>
+                        <ul>
+                            <li>Up to 46 Gbps maximum speed</li>
+                            <li>6 GHz band support with 320 MHz channels</li>
+                            <li>Multi-Link Operation (MLO)</li>
+                            <li>4K QAM modulation</li>
+                            <li>Enhanced MU-MIMO and OFDMA</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="wifi-tech-card">
+                    <div class="tech-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <h3>WiFi 6E (802.11ax)</h3>
+                    <p>High-performance WiFi with 6 GHz band support for reduced congestion and improved speeds.</p>
+                    <div class="tech-specs">
+                        <h4>Key Features:</h4>
+                        <ul>
+                            <li>Up to 9.6 Gbps maximum speed</li>
+                            <li>6 GHz band support</li>
+                            <li>OFDMA technology</li>
+                            <li>Target Wake Time (TWT)</li>
+                            <li>8x8 MU-MIMO</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="wifi-tech-card">
+                    <div class="tech-icon">
+                        <i class="fas fa-wifi"></i>
+                    </div>
+                    <h3>WiFi 6 (802.11ax)</h3>
+                    <p>Efficient WiFi standard designed for high-density environments and IoT devices.</p>
+                    <div class="tech-specs">
+                        <h4>Key Features:</h4>
+                        <ul>
+                            <li>Up to 9.6 Gbps maximum speed</li>
+                            <li>OFDMA technology</li>
+                            <li>8x8 MU-MIMO</li>
+                            <li>BSS Coloring</li>
+                            <li>Target Wake Time (TWT)</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="wifi-tech-card">
+                    <div class="tech-icon">
+                        <i class="fas fa-satellite-dish"></i>
+                    </div>
+                    <h3>Mesh WiFi Systems</h3>
+                    <p>Seamless whole-home or office coverage with multiple access points working together as a single network.</p>
+                    <div class="tech-specs">
+                        <h4>Key Features:</h4>
+                        <ul>
+                            <li>Seamless roaming</li>
+                            <li>Self-healing network</li>
+                            <li>Easy expansion</li>
+                            <li>Unified management</li>
+                            <li>Adaptive routing</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Access Points Section -->
+    <section>
+        <div class="container">
+            <div class="section-title">
+                <h2>Enterprise WiFi Access Points</h2>
+                <p>High-performance access points for various deployment scenarios</p>
+            </div>
+            <div class="solutions-grid">
+                <div class="solution-card">
+                    <div class="service-img">
+                        <img src="https://images.unsplash.com/photo-1591779051696-1c3fa1469a79?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Indoor Access Points">
+                    </div>
+                    <div class="solution-content">
+                        <h3>Indoor Access Points</h3>
+                        <p>High-density access points for office environments, retail spaces, and educational institutions.</p>
+                        <ul>
+                            <li>Ceiling or wall mount options</li>
+                            <li>Support for 100+ concurrent clients</li>
+                            <li>Seamless roaming capabilities</li>
+                            <li>PoE (Power over Ethernet) support</li>
+                            <li>Centralized management</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="solution-card">
+                    <div class="service-img">
+                        <img src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Outdoor Access Points">
+                    </div>
+                    <div class="solution-content">
+                        <h3>Outdoor Access Points</h3>
+                        <p>Weather-resistant access points for courtyards, parking lots, and outdoor facilities.</p>
+                        <ul>
+                            <li>IP67 rated weather resistance</li>
+                            <li>Extended temperature range support</li>
+                            <li>Long-range coverage</li>
+                            <li>Surge protection</li>
+                            <li>UV-resistant housing</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="solution-card">
+                    <div class="service-img">
+                        <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Specialized Access Points">
+                    </div>
+                    <div class="solution-content">
+                        <h3>Specialized Access Points</h3>
+                        <p>Purpose-built access points for unique environments and use cases.</p>
+                        <ul>
+                            <li>High-density stadium APs</li>
+                            <li>Industrial-grade APs for harsh environments</li>
+                            <li>Wall plate APs for hotel rooms</li>
+                            <li>Phased array antennas for long-range point-to-point</li>
+                            <li>IoT-enabled APs with Bluetooth and Zigbee support</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>Benefits of Our Networking Solutions</h2>
+                <p>How our networking and WiFi solutions can transform your business</p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-tachometer-alt"></i>
+                    </div>
+                    <h3>High Performance</h3>
+                    <p>Multi-gigabit speeds and low latency for bandwidth-intensive applications and seamless user experience.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Enhanced Security</h3>
+                    <p>Enterprise-grade security features including WPA3, network segmentation, and advanced threat protection.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-expand-arrows-alt"></i>
+                    </div>
+                    <h3>Scalability</h3>
+                    <p>Solutions that grow with your business, from small offices to large enterprise campuses.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3>Centralized Management</h3>
+                    <p>Unified management platforms for simplified administration of your entire network infrastructure.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Industries Section -->
+    <section>
+        <div class="container">
+            <div class="section-title">
+                <h2>Industry Solutions</h2>
+                <p>Tailored networking solutions for different industries</p>
+            </div>
+            <div class="industries-grid">
+                <div class="industry-card">
+                    <div class="service-img">
+                        <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Corporate Offices">
+                    </div>
+                    <div class="industry-content">
+                        <h3>Corporate Offices</h3>
+                        <p>Reliable wired and wireless networks for productivity, collaboration, and secure remote access.</p>
+                    </div>
+                </div>
+                <div class="industry-card">
+                    <div class="service-img">
+                        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Hospitality">
+                    </div>
+                    <div class="industry-content">
+                        <h3>Hospitality</h3>
+                        <p>Guest WiFi solutions with captive portals, bandwidth management, and seamless roaming.</p>
+                    </div>
+                </div>
+                <div class="industry-card">
+                    <div class="service-img">
+                        <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Education">
+                    </div>
+                    <div class="industry-content">
+                        <h3>Education</h3>
+                        <p>High-density WiFi for classrooms, lecture halls, and campus-wide connectivity.</p>
+                    </div>
+                </div>
+                <div class="industry-card">
+                    <div class="service-img">
+                        <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d15?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Healthcare">
+                    </div>
+                    <div class="industry-content">
+                        <h3>Healthcare</h3>
+                        <p>Secure, reliable networks for medical devices, patient records, and staff communication.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Implementation Process</h2>
+                <p>Seamless network implementation with minimal business disruption</p>
+            </div>
+            <div class="process-steps">
+                <div class="process-step">
+                    <h3>Network Assessment</h3>
+                    <p>We analyze your current infrastructure, bandwidth requirements, and coverage needs to design the optimal solution.</p>
+                </div>
+                <div class="process-step">
+                    <h3>Solution Design</h3>
+                    <p>Our engineers create a detailed network design with equipment specifications, coverage maps, and implementation plan.</p>
+                </div>
+                <div class="process-step">
+                    <h3>Installation & Configuration</h3>
+                    <p>Our certified technicians install and configure your network with minimal disruption to your operations.</p>
+                </div>
+                <div class="process-step">
+                    <h3>Testing & Optimization</h3>
+                    <p>We thoroughly test the network, optimize performance, and provide comprehensive documentation and training.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="section-title">
+                <h2>Ready to Transform Your Network?</h2>
+                <p>Contact us today for a free network assessment and consultation</p>
+            </div>
+            <div style="text-align: center;">
+                <a href="#contact" class="btn btn-secondary">Get Your Free Consultation</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Teekay Link</h3>
+                    <p>Professional networking and security solutions for businesses of all sizes.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="clients.html">Our Clients</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="cctv-installation.html">CCTV Installation</a></li>
+                        <li><a href="access-control.html">Access Control Systems</a></li>
+                        <li><a href="networking-wifi.html">Networking & WiFi Solutions</a></li>
+                        <li><a href="pos-accounting.html">POS & Accounting Software</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +971 55 99 00 640</li>
+                        <li><i class="fas fa-envelope"></i> info@teekaylink.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Dubai, UAE</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Teekay Link. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuBtn = document.querySelector('.mobile-menu-btn');
+        const nav = document.querySelector('nav');
+        
+        menuBtn.addEventListener('click', () => {
+            nav.classList.toggle('active');
+        });
+        
+        // Close menu when clicking on a link
+        const navLinks = document.querySelectorAll('nav ul li a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
